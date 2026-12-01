@@ -5,14 +5,21 @@
 <title>DMIL Nova</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzfJ0jcCgR7bwqQb7WA33c6TMoyVjQciiYGaSBPjTK5mc6Kxwfrd2W4Z2JWGvDrm83pMg/exec">
-<script>
-  // nova.dmil.kr -> DMIL Nova 웹앱으로 바로 이동 (주소 뒤 ?값도 그대로 넘김)
-  location.replace("https://script.google.com/macros/s/AKfycbzfJ0jcCgR7bwqQb7WA33c6TMoyVjQciiYGaSBPjTK5mc6Kxwfrd2W4Z2JWGvDrm83pMg/exec" + location.search);
-</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#555}a{color:#6d5bd0}</style>
+<style>
+html,body{margin:0;height:100%;background:#f6f7fb;overflow:hidden}
+#nova{border:0;width:100%;height:100%;display:block}
+#alt{position:fixed;right:10px;bottom:6px;font:11px system-ui,sans-serif}
+#alt a{color:#9aa0ae;text-decoration:none}
+</style>
 </head>
 <body>
-<p>DMIL Nova로 이동 중입니다… <a href="https://script.google.com/macros/s/AKfycbzfJ0jcCgR7bwqQb7WA33c6TMoyVjQciiYGaSBPjTK5mc6Kxwfrd2W4Z2JWGvDrm83pMg/exec">바로 열기</a></p>
+<!-- nova.dmil.kr 주소를 유지한 채 DMIL Nova 웹앱을 화면 가득 띄움 -->
+<iframe id="nova" title="DMIL Nova" allow="clipboard-read; clipboard-write"></iframe>
+<div id="alt"><a id="altA" target="_top">새 창에서 열기</a></div>
+<script>
+  var U = "https://script.google.com/macros/s/AKfycbzfJ0jcCgR7bwqQb7WA33c6TMoyVjQciiYGaSBPjTK5mc6Kxwfrd2W4Z2JWGvDrm83pMg/exec" + location.search;
+  document.getElementById("nova").src = U;
+  document.getElementById("altA").href = U;
+</script>
 </body>
 </html>
